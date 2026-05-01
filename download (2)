@@ -1,0 +1,150 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Sparkles, Heart, Wand2 } from "lucide-react";
+import CharacterCanvas from "@/components/CharacterCanvas";
+import CustomizationPanel from "@/components/CustomizationPanel";
+import CreativeTipsPanel from "@/components/CreativeTipsPanel";
+
+/**
+ * Design Philosophy: Pastel Kawaii Minimalism
+ * - Three-panel asymmetric layout
+ * - Soft pastel colors (pink, blue, lavender, mint)
+ * - Rounded borders and gentle interactions
+ * - Focus on creativity and emotional connection
+ */
+
+export default function Home() {
+  const [character, setCharacter] = useState({
+    hair: "pastel-pink",
+    eyes: "sky-blue",
+    outfit: "magical-sailor-uniform",
+    accessory: "giant-bow",
+    mood: "cheerful",
+    theme: "galaxy",
+  });
+
+  const [creativeBlocked, setCreativeBlocked] = useState(true);
+
+  // Simulate creative block being overcome
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setCreativeBlocked(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleRandomize = () => {
+    setCharacter({
+      hair: ["pastel-pink", "lavender", "mint", "peach"][
+        Math.floor(Math.random() * 4)
+      ],
+      eyes: ["sky-blue", "purple", "green", "amber"][
+        Math.floor(Math.random() * 4)
+      ],
+      outfit: [
+        "magical-sailor-uniform",
+        "cozy-sweater",
+        "fairy-dress",
+        "tech-wear",
+      ][Math.floor(Math.random() * 4)],
+      accessory: ["giant-bow", "bunny-ears", "glasses", "wand"][
+        Math.floor(Math.random() * 4)
+      ],
+      mood: ["cheerful", "dreamy", "excited", "peaceful"][
+        Math.floor(Math.random() * 4)
+      ],
+      theme: ["galaxy", "candy", "ocean", "forest"][
+        Math.floor(Math.random() * 4)
+      ],
+    });
+  };
+
+  const handleCharacterUpdate = (key: string, value: string) => {
+    setCharacter((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pastel-cream via-white to-pastel-cream">
+      {/* Header */}
+      <header className="border-b-2 border-pastel-pink bg-white/50 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-pastel-pink to-pastel-peach flex items-center justify-center">
+              <span className="text-white font-bold text-lg">KI</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-2xl text-pastel-pink">KAWAII</span>
+              <span className="font-bold text-2xl text-pastel-blue">SPARK</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 px-4 py-2 bg-pastel-mint rounded-full border-2 border-pastel-mint">
+            <div
+              className={`w-2 h-2 rounded-full transition-all ${
+                creativeBlocked ? "bg-red-400" : "bg-pastel-mint"
+              }`}
+            />
+            <span className="text-sm font-semibold text-text-dark">
+              {creativeBlocked
+                ? "BLOQUEIO CRIATIVO: ATIVO"
+                : "BLOQUEIO CRIATIVO: DESBLOQUEADO"}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px]">
+          {/* Left Panel - Customization */}
+          <div className="lg:col-span-3">
+            <CustomizationPanel
+              character={character}
+              onCharacterUpdate={handleCharacterUpdate}
+            />
+          </div>
+
+          {/* Center Panel - Character Canvas */}
+          <div className="lg:col-span-6">
+            <div className="h-full rounded-3xl border-4 border-pastel-pink bg-white shadow-lg overflow-hidden relative">
+              {/* Background pattern */}
+              <div className="absolute inset-0 opacity-10">
+                <div className="absolute top-4 left-4 text-pastel-pink text-2xl">✨</div>
+                <div className="absolute top-20 right-8 text-pastel-blue text-2xl">✨</div>
+                <div className="absolute bottom-20 left-12 text-pastel-lavender text-2xl">✨</div>
+                <div className="absolute bottom-8 right-4 text-pastel-mint text-2xl">✨</div>
+              </div>
+
+              {/* Character Display */}
+              <div className="w-full h-full flex flex-col items-center justify-center">
+                <CharacterCanvas character={character} />
+                <p className="text-pastel-pink text-center font-semibold mt-4 text-sm">
+                  PRONTO PARA CRIAR?
+                </p>
+              </div>
+            </div>
+
+            {/* Randomize Button */}
+            <div className="flex justify-center mt-6">
+              <Button
+                onClick={handleRandomize}
+                className="bg-gradient-to-r from-pastel-pink to-pastel-peach hover:shadow-lg hover:scale-105 transition-all text-white font-bold py-3 px-8 rounded-full border-0 text-base gap-2"
+              >
+                <Wand2 size={20} />
+                RANDOMIZAR TUDO
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Panel - Creative Tips */}
+          <div className="lg:col-span-3">
+            <CreativeTipsPanel character={character} />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
